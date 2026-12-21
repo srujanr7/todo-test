@@ -9,7 +9,7 @@ const app = express();
 
 app.get('/', async (req, res) => {
   try {
-    const { rows } = await pool.query('SELECT id, task FROM todos ORDER BY id');
+    const { rows } = await pool.query('SELECT * FROM todos ORDER BY id');
     res.json(rows);
   } catch (err) {
     console.error(err);
